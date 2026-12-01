@@ -38,6 +38,79 @@ export interface ResourceArticle {
 export const resources: ResourceArticle[] = [
 
   {
+    slug: 'silicon-photonic-transceiver-for-fog',
+    title: 'Silicon-Photonic Transceivers: When One Chip Replaces Three Parts',
+    description:
+      'A silicon photonic transceiver folds a three-axis FOG front end into one package of 15 g with one source and one cooler. Where the light goes once 350 µW is split three ways, why the output is current and three amplifiers move to your board, and the two rows the sheet leaves blank.',
+    date: '2026-12-01',
+    readingTime: 6,
+    tag: 'Technology',
+    sections: [
+      {
+        h2: 'Two power rows, and only one of them doubles',
+        html: `<p>A <strong>silicon photonic transceiver</strong> puts one light source, the splitters that fan it out and three photodetectors into a single package. On a three-axis gyro the first budget it changes is power, not volume.</p>
+<p>Take the <a href="/products/lkf-f3g20/" class="text-blue-700 underline">LKF-F3G20</a>: 52 &times; 51 &times; 52 mm, under 300 g, &plusmn;500 &deg;/s, 200 Hz, 1 &deg;/h, and two power rows, &le;4 W steady and &le;8 W across &minus;45 to +70 &deg;C. Nothing in the signal chain works harder at either end of that 115 K swing except the coolers, which hold each source at its own setpoint while the housing moves.</p>
+<p>Three discrete sources mean three coolers, three 10 k&Omega; thermistors and three loops starting together against a 2 A inrush row. The <a href="/products/lkf-tios1310/" class="text-blue-700 underline">LKF-TIOS1310</a> prints one of each: one source, one thermistor value, one TEC row of &le;0.7 A over &minus;45 to +70 &deg;C, in &le;15 g.</p>`,
+      },
+      {
+        h2: 'One power row, two readings',
+        html: `<p>Inside, a polarized SLD feeds a PM 1&times;3 coupler, then PM 1&times;2 couplers, then three detectors, and three analog currents come out. The split starts the arithmetic, and the sheet gives it one number: fiber output power &ge;350 &micro;W.</p>
+<p>Read that as the assembly total and an ideal three-way division leaves 117 &micro;W per axis, before excess loss. Read it as per port and each axis gets the full 350 &micro;W, with only the coupler's excess to pay. The two readings differ by 4.8 dB, and the sheet prints no port count to settle it. Ask.</p>
+<p>Detected power sets the noise floor on a 500 m coil, and shot-limited angle random walk falls as the inverse square root of power. Three times less light is 1.7 times the ARW; against a single-axis module at 400 to 600 &micro;W, the pessimistic reading is 4.3 times less light and 2.1 times the ARW.</p>`,
+      },
+      {
+        h2: 'The amplifier leaves the package',
+        html: `<p>The output row moves work onto your bench: three channels of analog current. No transimpedance is inside, so three amplifiers, three feedback resistors and three noise budgets land on your board.</p>
+<p>Start from 11.7 &micro;A: 117 &micro;W through the &ge;0.1 A/W responsivity printed at low bias. A 200 k&Omega; transimpedance turns that into 2.34 V. Shot noise at that current is 387 nV/&radic;Hz across the resistor against 58 nV/&radic;Hz of Johnson noise, so the receiver stays shot-limited and the gain is not where the penalty sits.</p>
+<p>The bias is. At 1310 nm a photodiode at 100 per cent quantum efficiency gives 1.06 A/W; 0.1 A/W is 9.5 per cent, and the 0.37 to 0.43 A/W on the <a href="/products/lkf-spc1310/" class="text-blue-700 underline">SPC1310</a> detector is 35 to 41 per cent. The only bias the three-axis sheet prints is &minus;1 V, in the dark-current row at &le;10 nA. Ask what reverse voltage is allowed before you design around 0.1 A/W.</p>`,
+      },
+      {
+        h2: 'Two rows that are missing',
+        html: `<p>The first is detector bandwidth. The SPC1310 prints &ge;7 MHz at 25 &deg;C; the three-axis assembly prints none. What the detector must pass is the phase-modulation frequency, c over twice the group index times the coil length. At 1.47 that is 204 kHz on 500 m, 70 kHz at 1,460 m, 46 kHz at 2,220 m.</p>
+<p>A 7 MHz part clears the shortest coil by 34 times, so the missing row is unlikely to bite. Unlikely is not a figure you can put in a qualification report.</p>
+<p>The second is crosstalk between axes. The SPC1310 prints source-to-detector crosstalk at &le;0.06 V. Three detectors behind one source leak between channels, set by the directivity of the 1&times;3 splitter. No row covers it, and all three gyro outputs now share a package.</p>`,
+      },
+      {
+        h2: 'The rows, side by side',
+        html: `<p>One axis at a time: the single-axis three-in-one against the three-axis assembly.</p>
+<table><thead><tr><th>Row</th><th>LKF-SPC1310, one axis</th><th>LKF-TIOS1310, three axes</th></tr></thead><tbody><tr><td>Light per axis</td><td>400 to 600 &micro;W</td><td>&ge;350 &micro;W, no port count</td></tr><tr><td>Source extinction</td><td>&le;1 dB</td><td>&ge;12 dB</td></tr><tr><td>Spectral width</td><td>&ge;30 nm</td><td>&ge;27 nm</td></tr><tr><td>TEC current</td><td>&le;800 mA</td><td>&le;0.7 A, no fast-start row</td></tr><tr><td>Output</td><td>voltage, 180 to 220 k&Omega;</td><td>current, &ge;0.1 A/W</td></tr><tr><td>Detector bandwidth</td><td>&ge;7 MHz</td><td>no row</td></tr><tr><td>Channel crosstalk</td><td>&le;0.06 V</td><td>no row</td></tr></tbody></table>
+<p>The spectrum also narrows against the standalone SLD, from &ge;35 nm to &ge;27 nm, which stretches coherence length at 1310 nm from 49 &micro;m to 64 &micro;m and returns more Rayleigh backscatter to the detectors. Ripple goes from &le;0.2 dB to &le;0.3 dB, and full-temperature power stability from &le;3 to &le;5 per cent, though the SLD row prints no range, so those two are not quite comparable.</p>
+<p>One row moves the right way and pays for the exercise: &ge;12 dB polarization extinction at the source, where the single-axis three-in-one prints &le;1 dB, an unpolarized output. A PM split of unpolarized light discards about half at the first polarizing element, so a three-axis bench built on that part loses 3 dB before the coupler is counted.</p>`,
+      },
+      {
+        h2: 'Where it fits, where it does not',
+        html: `<p>Put the numbers against a gyro class. The F3G20 prints 1 &deg;/h bias stability and 0.1 &deg;/&radic;h random walk. A 0.021 &deg;/&radic;h front end sits 4.8 times inside that, so the three-way split costs nothing at this grade.</p>
+<p>Move to a 0.05 &deg;/h part with a 0.005 &deg;/&radic;h row and the pessimistic reading is fatal, because the penalty is optical power and the recovery is coil geometry. A 1,460 m coil on an 84 mm mean diameter carries 5.2 times the radius-length product of a 500 m coil on 47 mm, against the 2.1 times the split took. That leaves 2.5 times net, for a gyro going from 150 g to 540 g.</p>
+<p>The sheet also prints no shock or vibration row, and neither does the F3G20. On a bench platform that is fine. On anything launched, it is a question for the drawing.</p>`,
+      },
+      {
+        h2: 'Four lines for the inquiry',
+        html: `<ul><li>Light per axis, and whether the &ge;350 &micro;W row is the assembly total or per port</li><li>The random walk the whole gyro has to hit, not the coil's</li><li>The reverse bias your transimpedance design allows, or a maximum from the drawing</li><li>Coil length per axis, which sets the modulation frequency the detectors must pass</li></ul>
+<p>Send those four and the answer is a part number plus the two rows the sheet still owes you. The rest of the <a href="/products/fiber-optic/" class="text-blue-700 underline">fiber-optic parts</a> sit on the same shelf.</p>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Can one source feed three axes without giving up bias?',
+        a: 'Bias and random walk are separate costs. The split takes optical power, and that shows up in ARW, not in bias. What does touch bias is polarization: the source prints ≥12 dB extinction, but the cross-polarized wave your detector sees is made by the coil, so 12 dB at the source is not 12 dB at the coil. The other bias risk is inter-axis leak, and that row is not on the sheet.',
+      },
+      {
+        q: '0.1 A/W is a quarter of what a PIN-FET gives. Is the detector worse?',
+        a: 'It is the bias, not the material. A 1310 nm photodiode at 100 per cent quantum efficiency reaches 1.06 A/W; 0.1 A/W is 9.5 per cent and 0.40 A/W is 38 per cent. The only bias the sheet prints is −1 V, in the dark-current row. Ask for the maximum reverse voltage before you design the transimpedance around 0.1 A/W.',
+      },
+      {
+        q: 'My gyro is 0.05 °/h. Is the three-axis part ruled out?',
+        a: 'Not by the part, by the coil. 117 µW per axis costs 2.1 times the ARW against a 500 µW single-axis module, and a 1,460 m coil on an 84 mm mean diameter returns 5.2 times the radius-length product, so the net is 2.5 times in your favour. At that length check the modulation frequency, 70 kHz, and add the mass: 540 g against 150 g.',
+      },
+    ],
+    relatedProducts: [
+      { model: 'LKF-TIOS1310', href: '/products/lkf-tios1310/', caption: 'Silicon-photonic three-axis transceiver, three analog current outputs' },
+      { model: 'LKF-F3G20', href: '/products/lkf-f3g20/', caption: 'Three-axis FOG, 1 °/h, 52 × 51 × 52 mm' },
+    ],
+    relatedCategory: { name: 'Fiber Devices & Equipment', href: '/products/fiber-optic/' },
+  },
+
+  {
     slug: 'three-in-one-optical-device-spc1310',
     title: 'What a Three-in-One Optical Device Replaces in a FOG Front End',
     description:

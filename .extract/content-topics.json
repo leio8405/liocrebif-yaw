@@ -498,7 +498,8 @@
     {
       "id": 44,
       "slug": "silicon-photonic-transceiver-for-fog",
-      "used": false,
+      "used": true,
+      "published": "2026-12-01",
       "title": "Silicon-Photonic Transceivers: When One Chip Replaces Three Parts",
       "targetKeywords": "silicon photonic transceiver, tios1310, silicon photonics fog, integrated transceiver",
       "outline": "硅光三合一收发组件替代三路分立器件的条件、输出形式（3 路模拟电流）与系统影响。内链：TIOS1310、F3G20。",
