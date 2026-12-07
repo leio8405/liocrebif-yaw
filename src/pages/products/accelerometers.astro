@@ -6,7 +6,7 @@ import { productCategories } from '../../data/products';
 const cat = productCategories.find((c) => c.slug === 'accelerometers')!;
 ---
 
-<BaseLayout currentPath={Astro.url.pathname} title={cat.titleEn} description={cat.descEn}>
+<BaseLayout currentPath={Astro.url.pathname} title="Accelerometer Manufacturer China" description={cat.descEn}>
   <section class="border-b border-rule">
     <div class="container-page py-14 sm:py-16">
       <a href="/products/" class="font-mono text-xs uppercase tracking-[0.05em] text-muted hover:text-accent transition-colors inline-flex items-center gap-1.5 mb-6">
