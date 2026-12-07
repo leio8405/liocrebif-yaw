@@ -67,7 +67,15 @@ for loc, pri in urls:
 xml.append('</urlset>')
 open(os.path.join(ROOT, "public", "sitemap.xml"), "w", encoding="utf-8").write("\n".join(xml))
 
-robots = f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n"
+robots = (
+    "User-agent: *\nAllow: /\n"
+    "\n# AI crawlers explicitly allowed (GEO)\n"
+    "User-agent: GPTBot\nAllow: /\n"
+    "\nUser-agent: ClaudeBot\nAllow: /\n"
+    "\nUser-agent: PerplexityBot\nAllow: /\n"
+    "\nUser-agent: Google-Extended\nAllow: /\n"
+    f"\nSitemap: {BASE}/sitemap.xml\n"
+)
 open(os.path.join(ROOT, "public", "robots.txt"), "w", encoding="utf-8").write(robots)
 print(f"sitemap: {len(urls)} URLs | 产品 {len(set(products))} | 文章 {len(articles)}（含中文 {sum(articles.values())}）| {TODAY}")
 

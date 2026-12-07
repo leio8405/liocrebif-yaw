@@ -1,0 +1,49 @@
+# Liocrebif — Wuhan Liocrebif Technology Co., Ltd
+
+Manufacturer of fiber optic gyroscopes, MEMS gyroscopes, inertial measurement
+units, inertial navigation systems, accelerometers, polarization-maintaining
+fiber, optical components, and the winding and test equipment used to build
+them. Based in Wuhan, China. All key process steps run in-house.
+
+## Root URL
+
+https://www.liocrebif-yaw.top
+
+## What we make
+
+- Fiber optic gyroscopes (FOG): single-axis, dual-axis, tri-axis; bias stability from 0.003 °/h to 1 °/h
+- FOG IMU (F3X / FSU series)
+- FOG INS and GNSS-aided INS (FSI / MSI series)
+- MEMS gyroscopes and MEMS IMU (MTG / MSU / MSN / MNU series)
+- MEMS north finders (MSN series, ≤0.1 °/h bias stability)
+- Quartz accelerometers (4 sub-series, incl. high-temperature and shock-resistant versions)
+- MEMS accelerometers (MXD / MXH / MXT series, single / dual / tri-axis)
+- Polarization-maintaining fiber: panda type (coil-winding and waveguide grades) and photonic crystal type
+- Single-mode fiber: G652 (low-water-peak, low-loss, ultra-low-loss) and G657 (A1 / A2 / B3 bend-insensitive)
+- Optical components: MIOC / Y-waveguide, three-in-one integrated device, silicon-photonic three-axis transceiver, SLD light source, PIN-FET receiver, couplers, ASE source
+- Production equipment: fiber coil winding machines (RH series), fiber separating and rewinding machines, thermal curing chambers
+- Test equipment: thermal-chamber turntables (single / dual / three-axis), fiber coil test systems, FOG optical module test systems
+
+## Who we serve
+
+System integrators, surveying and drilling contractors, stabilization platform
+builders, SatCom-on-the-Move and electro-optical pod programs, and UAV,
+railway and underwater navigation projects.
+
+## Key pages
+
+- Complete product catalog (all 102 models with specifications): /catalog/
+- Product index by category: /products/
+- Technical articles and selection guides: /resources/
+- Company background: /about/
+- Contact and quotation: /contact/
+
+## Machine-readable data
+
+- Sitemap: https://www.liocrebif-yaw.top/sitemap.xml
+- Every product page carries the full specification table in English, with a Chinese equivalent under /zh/.
+- Each product page states its bias stability, measurement range and target applications in the page text.
+
+## Contact
+
+Email: yaw_sales@liocrebif.com
