@@ -38,6 +38,73 @@ export interface ResourceArticle {
 export const resources: ResourceArticle[] = [
 
   {
+    slug: 'pin-fet-responsivity-selection',
+    title: 'PIN-FET Selection: Responsivity, Bandwidth and Noise Floor',
+    description:
+      'The three responsivity columns on a PIN-FET sheet all divide back to 0.9 A/W, so what you select is a slice of one 2.88 V output window, not a better detector. Why a bright source pins the output at the rail, and why the 0.5 mV noise row describes the dark and not the light.',
+    date: '2026-12-08',
+    readingTime: 6,
+    tag: 'Technology',
+    sections: [
+      {
+        h2: 'Three columns, one photodiode',
+        html: `<p>A PIN-FET responsivity column is not a property of its photodiode. The <a href="/products/lkf-pin-fet/" class="text-blue-700 underline">LKF-PIN-FET</a> sheet prints 0.72, 0.36 and 0.18 V per &micro;W. Divide each by its own transimpedance row, assuming that resistor is the only gain between the diode and the pin, and the photocurrent comes out identical: 0.72 over 800 k&Omega; is 0.9 &micro;A per &micro;W, 0.36 over 400 k&Omega; is 0.9, 0.18 over 200 k&Omega; is 0.9. One detector, three feedback resistors. At 1310 nm, 0.9 A/W is 85 per cent of the 1.06 A/W a photodiode reaches at full quantum efficiency, which is what a working part measures.</p>
+<p>So the column is a gain setting, and what it changes is the window, not the sensitivity. Saturation is 4, 8 and 16 &micro;W across the three columns. Multiply by the responsivity of each and every column stops at 2.88 V. The floor moves the same way: 0.03 &micro;W at high gain is 21.6 mV, 0.1 &micro;W at low gain is 18 mV. Both ends of the linear range are written in output volts.</p>
+<table><thead><tr><th>Row</th><th>0.72 V/&micro;W</th><th>0.36 V/&micro;W</th><th>0.18 V/&micro;W</th></tr></thead><tbody><tr><td>Transimpedance</td><td>800 k&Omega;</td><td>400 k&Omega;</td><td>200 k&Omega;</td></tr><tr><td>Photocurrent per &micro;W</td><td>0.9 A/W</td><td>0.9 A/W</td><td>0.9 A/W</td></tr><tr><td>Saturation light</td><td>&ge;4 &micro;W</td><td>&ge;8 &micro;W</td><td>&ge;16 &micro;W</td></tr><tr><td>Output there</td><td>2.88 V</td><td>2.88 V</td><td>2.88 V</td></tr><tr><td>Minimum linear light</td><td>&le;0.03 &micro;W</td><td>&le;0.05 &micro;W</td><td>&le;0.1 &micro;W</td></tr><tr><td>Output there</td><td>21.6 mV</td><td>18 mV</td><td>18 mV</td></tr><tr><td>Linear window</td><td>42.5 dB</td><td>44.1 dB</td><td>44.1 dB</td></tr></tbody></table>
+<p>That is 42.5 dB of usable range on the high-gain column and 44.1 dB on the other two, for four times the optical headroom. The 1.6 dB difference is real and small, and it decides less than most buyers think.</p>`,
+      },
+      {
+        h2: 'Where 20 dB goes missing on the bench',
+        html: `<p>Incoming inspection, five units, an <a href="/products/lkf-sld/" class="text-blue-700 underline">LKF-SLD</a> driven at 100 mA, and the obvious test: mate the two 1 m pigtails and read the output. The source column you bought delivers 200 to 400 &micro;W into the fiber. The receiver saturates at 4 &micro;W. Mated directly, the output sits at 2.88 V and does not move while drive current sweeps from 100 to 150 mA. Nothing is broken. The light is 17 to 20 dB over the ceiling.</p>
+<p>The pad is the ratio. 200 over 4 is 50, or 17 dB. 400 over 4 is 100, or 20 dB. The &ge;800 &micro;W column against the 4 &micro;W row is 200, or 23 dB. Put 20 dB in and a 400 &micro;W source lands at 4 &micro;W, right on the rail. Put 23 in and it lands at 2 &micro;W, still 66 times above the 0.03 &micro;W floor.</p>
+<p>Two habits follow. Fix the pad before you argue about part numbers, and write the expected voltage on the test sheet instead of the expected responsivity. A line that says 0.72 V/&micro;W fails every time a source runs bright; a line that names the pad and a band, 1.4 to 2.9 V at 20 dB, fails only when something is actually wrong. The &plusmn;3 per cent linearity row is a claim about that same 2.88 V span, which is 86 mV of deviation, not about the light.</p>`,
+      },
+      {
+        h2: 'The noise row does not move',
+        html: `<p>Noise RMS voltage is &le;0.5 mV on all three columns. Check it against the resistor that sets it: Johnson noise across a band is the square root of 4kTR times the bandwidth. On 800 k&Omega; over 10 MHz that is 0.36 mV, over 4 MHz 0.23 mV. On 200 k&Omega; over 10 MHz it is 0.18 mV. The 0.5 mV row fits the high-gain column with 1.4 times of margin and sits 2.8 times above the floor of the low-gain column. One number across three settings is either a figure taken on one of them and copied, or a guarantee loose enough to cover all three.</p>
+<p>The row also carries no bandwidth, and bandwidth is what turns a voltage into a density. Read 0.5 mV over 10 MHz and it is 158 nV/&radic;Hz, against 115 nV/&radic;Hz from the 800 k&Omega; resistor alone. Read it over 4 MHz and the density doubles to 250. Same row, two different parts.</p>
+<p>It is a dark figure as well. At the top of the high-gain window, 4 &micro;W through 0.9 A/W is 3.6 &micro;A, and shot noise on that current over 10 MHz reaches 2.7 mV, five times the row. At the 0.03 &micro;W floor the current is 27 nA and shot noise falls to 0.24 mV, under the thermal 0.36. The receiver is thermal-limited at the bottom of its window and shot-limited at the top, and the printed row describes only the bottom.</p>`,
+      },
+      {
+        h2: '4 to 10 MHz against a 204 kHz signal',
+        html: `<p>3 dB bandwidth prints as 4 to 10 MHz for the module, not per column. That distinction matters because a transimpedance stage usually gives up band as the feedback resistor rises. If the band scaled simply as one over resistance, the 200 k&Omega; column would reach 16 MHz; the sheet stops at 10. Treat 10 as a cap on the module and 4 as the figure a supplier can be held to.</p>
+<p>What the receiver must pass is the phase modulation of the coil, c over twice the group index times length. At 1.47 that runs at 204 kHz on a 500 m coil, 70 kHz at 1,460 m, 46 kHz at 2,220 m. Four megahertz clears the fastest by 19 times, so bandwidth is not where a FOG front end runs out of room.</p>
+<p>Noise is. Filter behind the detector and the 0.5 mV shrinks with the square root of the band you keep. At 200 kHz it becomes 0.5 times the square root of 0.02, which is 0.07 mV. A receiver 50 times wider than the loop needs carries 7 times the noise, and that ratio is bought with nothing.</p>`,
+      },
+      {
+        h2: 'Pairing the light source to the window',
+        html: `<p>Three source columns, three receiver columns, one rule: source power divided by the receiver saturation row is the loss the optical path has to supply. 200 to 400 &micro;W against 4 &micro;W needs 17 to 20 dB. The &ge;800 &micro;W column needs 23 dB against 4 &micro;W, or 17 dB against 16 &micro;W. If the path cannot lose that much, buy a smaller source rather than a lower-gain receiver, because gain is what you spend to resolve dim light.</p>
+<p>Two source rows decide whether the pairing survives temperature. Full-temp power variation is &le;3 per cent and ripple is &le;0.2 dB over a spectrum of &ge;35 nm. At 2 &micro;W of incident light, 3 per cent is 0.06 &micro;W, which is 0.043 V at high gain. Small against the 2.88 V rail, and larger than the 21.6 mV floor if you sit at the bottom of the window.</p>
+<p>The cooler row splits in two: &le;700 mA steady over the full range, &ge;1200 mA for a fast start. Budget 700. The other number is a transient you see for a few seconds after power-up and never again.</p>`,
+      },
+      {
+        h2: 'Six lines for the inquiry',
+        html: `<ul><li>Which of the three columns, and at which wavelength the V per &micro;W was measured, since one number covers 1290 to 1560 nm</li><li>The bandwidth behind the 0.5 mV noise row, and the gain it was taken at</li><li>Whether 4 to 10 MHz applies per column or to the module</li><li>The brightest light the path can ever deliver, including a connector mated without a pad</li><li>Reverse bias the detector is rated for, a row the sheet does not print</li><li>Pigtail: SM or PM, 125 or 80 &micro;m cladding, and length</li></ul>
+<p>Then compare against the integrated option. The <a href="/products/lkf-spc1310/" class="text-blue-700 underline">SPC1310</a> prints the detector side of this same chain inside one package: 0.37 to 0.43 A/W, 180 to 220 k&Omega;, &ge;7 MHz, &le;0.8 mV. Weigh that against losing the choice of gain before you decide integration is cheaper. The remaining <a href="/products/fiber-optic/" class="text-blue-700 underline">fiber-optic parts</a> sit on the same shelf.</p>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'If I pick the 0.18 V/µW version, do I get four times the optical range?',
+        a: 'Optically yes, in decibels barely. Saturation moves from 4 to 16 µW, but the floor moves from 0.03 to 0.1 µW at the same time, so the window goes from 42.5 to 44.1 dB. What the low-gain column really buys is headroom against a hot return; what it costs is 3.3 times the weakest light you can resolve, 0.1 µW against 0.03 µW.',
+      },
+      {
+        q: 'Does a 0.5 mV noise row mean the module is shot-noise limited?',
+        a: 'No, it is a dark figure. At the top of the high-gain window, 4 µW through 0.9 A/W is 3.6 µA of photocurrent, and shot noise over 10 MHz is 2.7 mV, five times the printed row. Shot noise falls to 0.24 mV at 0.03 µW, under the 0.36 mV of Johnson noise from the 800 kΩ resistor. The receiver is thermal-limited at the weak end and shot-limited at the strong end.',
+      },
+      {
+        q: 'The sheet says 4 to 10 MHz. Can I run a faster loop with it?',
+        a: 'Hold the supplier to 4 MHz. The row is not split by gain, and a transimpedance stage loses band as the feedback resistor rises, so the number probably belongs to one column. A 500 m coil needs 204 kHz, which 4 MHz clears by 19 times, so the limit rarely binds on a gyro. Filtering the receiver down to 200 kHz also cuts the 0.5 mV noise to 0.07 mV.',
+      },
+    ],
+    relatedProducts: [
+      { model: 'LKF-PIN-FET', href: '/products/lkf-pin-fet/', caption: 'Optical receiver module, three transimpedance settings, 1290 to 1560 nm' },
+      { model: 'LKF-SLD', href: '/products/lkf-sld/', caption: '1310 nm superluminescent diode, ≥35 nm spectrum, 200 to ≥800 µW' },
+    ],
+    relatedCategory: { name: 'Fiber Devices & Equipment', href: '/products/fiber-optic/' },
+  },
+
+  {
     slug: 'silicon-photonic-transceiver-for-fog',
     title: 'Silicon-Photonic Transceivers: When One Chip Replaces Three Parts',
     description:

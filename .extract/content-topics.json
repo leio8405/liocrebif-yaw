@@ -512,7 +512,8 @@
     {
       "id": 45,
       "slug": "pin-fet-responsivity-selection",
-      "used": false,
+      "used": true,
+      "published": "2026-12-08",
       "title": "PIN-FET Selection: Responsivity, Bandwidth and Noise Floor",
       "targetKeywords": "pin fet, photodetector fog, responsivity bandwidth, optical receiver selection",
       "outline": "响应度、带宽、噪声底三者取舍，如何读 PIN-FET 规格并匹配前放。内链：PIN-FET、SLD。",
