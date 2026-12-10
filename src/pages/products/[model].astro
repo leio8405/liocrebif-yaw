@@ -2,6 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { productCategories } from '../../data/products';
 import { productSlug } from '../../data/products/slug';
+import imageDims from '../../data/image-dims.json';
+
+// 图片真实宽高（.extract/gen_image_dims.py 从 PNG/JPG 头读出）→ 消除布局偏移
+const dim = (src?: string) => (src ? imageDims[src] : undefined);
 
 export function getStaticPaths() {
   const paths = [];
@@ -82,7 +86,7 @@ const breadcrumbSchema = {
         <div class="lg:col-span-5">
           <div class="hairline-card bg-paper-2 flex items-center justify-center p-10 min-h-[320px]">
             {product.image ? (
-              <img src={product.image} alt={`${product.model} ${product.nameEn}`} class="max-h-[300px] object-contain" />
+              <img src={product.image} alt={`${product.model} ${product.nameEn}`} class="max-h-[300px] object-contain" width={dim(product.image)?.w} height={dim(product.image)?.h} decoding="async" />
             ) : (
               <span class="font-mono text-3xl text-muted tracking-tight">{product.model}</span>
             )}

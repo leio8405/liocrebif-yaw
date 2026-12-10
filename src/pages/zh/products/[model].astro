@@ -2,6 +2,10 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { productCategories } from '../../../data/products';
 import { productSlug } from '../../../data/products/slug';
+import imageDims from '../../../data/image-dims.json';
+
+// 图片真实宽高（.extract/gen_image_dims.py 从 PNG/JPG 头读出）→ 消除布局偏移
+const dim = (src?: string) => (src ? imageDims[src] : undefined);
 
 export function getStaticPaths() {
   const paths = [];
@@ -22,12 +26,24 @@ const detailPath = `/zh/products/${productSlug(product)}/`;
 const related = category.products.filter((p) => p.model !== product.model).slice(0, 4);
 
 const detailURL = new URL(Astro.url.pathname, Astro.site).href;
+
+// 中文页 meta description：必须含型号。
+// 原因：同系列不同规格的 nameZh 相同（如 10 款都叫「三轴光纤陀螺」），
+// 只用 descZh/nameZh 会让多页共用同一句 → Google 判重复内容。
+// descZh 存在两种坏数据（docx 抽取时把规格表/特点清单当简介抓进来了），
+// 这类一律降级为「型号 + 中文名」，保证唯一且不出现规格表。
+const zhDescText = (product.descZh || '').trim();
+const zhDescDirty = /参数\s*技术指标|特性\s*条件\s*数据|光学特性|外形结构尺寸图|主要特点|应用领域/.test(zhDescText);
+const zhDescription = (zhDescDirty || zhDescText.length < 30)
+  ? `${product.model} ${product.nameZh}`
+  : `${product.nameZh}（${product.model}）：${zhDescText}`.slice(0, 155);
+
 const productSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: product.nameZh,
+  name: `${product.model} ${product.nameZh}`,
   about: { '@type': 'Thing', name: product.model },
-  description: product.descZh || product.nameZh,
+  description: zhDescription,
   image: product.image ? new URL(product.image, Astro.site).href : undefined,
   publisher: { '@type': 'Organization', name: 'Wuhan Liocrebif Technology Co., Ltd' },
 };
@@ -44,8 +60,8 @@ const breadcrumbSchema = {
 
 <BaseLayout
   currentPath={Astro.url.pathname}
-  title={`${product.nameZh} | ${product.model}`}
-  description={product.descZh || product.nameZh}
+  title={`${product.model} ${product.nameZh}`}
+  description={zhDescription}
 >
   <section class="border-b border-rule">
     <div class="container-page py-10 sm:py-12">
@@ -60,7 +76,7 @@ const breadcrumbSchema = {
         <div class="lg:col-span-5">
           <div class="hairline-card bg-paper-2 flex items-center justify-center p-10 min-h-[320px]">
             {product.image ? (
-              <img src={product.image} alt={`${product.model} ${product.nameZh}`} class="max-h-[300px] object-contain" />
+              <img src={product.image} alt={`${product.model} ${product.nameZh}`} class="max-h-[300px] object-contain" width={dim(product.image)?.w} height={dim(product.image)?.h} decoding="async" />
             ) : (
               <span class="font-mono text-3xl text-muted tracking-tight">{product.model}</span>
             )}
@@ -72,10 +88,10 @@ const breadcrumbSchema = {
             <span class="font-mono text-sm text-muted">{product.model}</span>
           </div>
           <h1 class="font-display font-semibold tracking-tight text-ink text-3xl sm:text-4xl leading-tight">
-            {product.nameZh}
+            {product.model} {product.nameZh}
           </h1>
-          {product.descZh && (
-            <p class="text-ink-2 text-[15px] mt-5 leading-relaxed max-w-2xl">{product.descZh}</p>
+          {zhDescText && !zhDescDirty && (
+            <p class="text-ink-2 text-[15px] mt-5 leading-relaxed max-w-2xl">{zhDescText}</p>
           )}
           {product.appsZh && product.appsZh.length > 0 && (
             <div class="flex flex-wrap gap-2 mt-6">

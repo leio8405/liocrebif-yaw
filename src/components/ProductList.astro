@@ -7,6 +7,7 @@
  */
 import type { Product } from '../data/products';
 import { productSlug } from '../data/products/slug';
+import imageDims from '../data/image-dims.json';
 
 interface Props {
   products: Product[];
@@ -16,6 +17,9 @@ interface Props {
 const { products, lang } = Astro.props;
 const isZh = lang === 'zh';
 const pre = isZh ? '/zh' : '';
+
+// 图片真实宽高（.extract/gen_image_dims.py 从 PNG/JPG 头读出）→ 消除布局偏移
+const dim = (src?: string) => (src ? imageDims[src] : undefined);
 
 const labels = isZh
   ? { detail: '查看详情', specs: '查看参数' }
@@ -49,7 +53,7 @@ const showGroups = groups.length > 1;
           <a href={detail} class="hairline-card group flex flex-col overflow-hidden hover:border-accent transition-colors">
             <div class="bg-paper-2 h-44 flex items-center justify-center p-4 border-b border-rule">
               {p.image ? (
-                <img src={p.image} alt={`${p.model} ${isZh ? p.nameZh : p.nameEn}`} class="max-h-full object-contain" loading="lazy" />
+                <img src={p.image} alt={`${p.model} ${isZh ? p.nameZh : p.nameEn}`} class="max-h-full object-contain" width={dim(p.image)?.w} height={dim(p.image)?.h} loading="lazy" decoding="async" />
               ) : (
                 <span class="font-mono text-xl text-muted tracking-tight text-center break-all px-4">{p.model}</span>
               )}

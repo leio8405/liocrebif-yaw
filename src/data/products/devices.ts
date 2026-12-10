@@ -928,7 +928,7 @@ export const devices: Product[] = [
     nameZh: 'RH04型光纤环绕制机',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-RH04 Fiber optic production equipment',
-    seoDesc: 'Fiber Coil Winding Machine, for fiber coil winding, fiber optic production equipment from a Chinese inertial sensor manufacturer',
+    seoDesc: 'Fiber Coil Winding Machine RH04, for fiber coil winding, fiber optic production equipment from a Chinese inertial sensor manufacturer',
     categoryLine: 'Fiber coil winding machine',
     specTable: {
       headers: ['项目', '技术指标'],
@@ -959,7 +959,7 @@ export const devices: Product[] = [
     nameZh: 'RH16A光纤环圈绕制机',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-RH16A Fiber optic production equipment',
-    seoDesc: 'Fiber Coil Winding Machine, for fiber coil winding, fiber optic production equipment from a Chinese inertial sensor manufacturer',
+    seoDesc: 'Fiber Coil Winding Machine RH16A, for fiber coil winding, fiber optic production equipment from a Chinese inertial sensor manufacturer',
     categoryLine: 'Fiber coil winding machine',
     specTable: {
       headers: ['项目', '技术指标'],
@@ -992,7 +992,7 @@ export const devices: Product[] = [
     nameZh: 'RH16型光纤环绕制机',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-RH16 Fiber optic production equipment',
-    seoDesc: 'Fiber Coil Winding Machine, for fiber coil winding, fiber optic production equipment from a Chinese inertial sensor manufacturer',
+    seoDesc: 'Fiber Coil Winding Machine RH16, for fiber coil winding, fiber optic production equipment from a Chinese inertial sensor manufacturer',
     categoryLine: 'Fiber coil winding machine supplier',
     specTable: {
       headers: ['项目', '技术指标'],
@@ -1210,7 +1210,7 @@ export const devices: Product[] = [
     nameZh: '光纤环三轴测试系统',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-FCTS1310C Inertial test equipment',
-    seoDesc: 'Fiber Coil Test System, for fiber coil production testing, inertial test equipment from a Chinese inertial sensor manufacturer',
+    seoDesc: 'Fiber Coil Test System FCTS1310C, for fiber coil production testing, inertial test equipment from a Chinese inertial sensor manufacturer',
     categoryLine: 'Fiber coil test system for fiber coil production testing',
     specTable: {
       headers: ['项目', '技术指标'],
@@ -1242,7 +1242,7 @@ export const devices: Product[] = [
     nameZh: '光纤环三轴测试系统',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-FCTS1550C Inertial test equipment',
-    seoDesc: 'Fiber Coil Test System, for fiber coil production testing, inertial test equipment from a Chinese inertial sensor manufacturer',
+    seoDesc: 'Fiber Coil Test System FCTS1550C, for fiber coil production testing, inertial test equipment from a Chinese inertial sensor manufacturer',
     categoryLine: 'Fiber coil test system for fiber coil production testing',
     specTable: {
       headers: ['项目', '技术指标'],
@@ -1403,7 +1403,7 @@ export const devices: Product[] = [
     nameZh: '陀螺光模块三轴测试系统',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-OMTS1310C Inertial test equipment',
-    seoDesc: 'FOG Optical Module Test System, for gyro optical module screening tests',
+    seoDesc: 'FOG Optical Module Test System OMTS1310C, for gyro optical module screening tests',
     categoryLine: 'Fog optical module test system for gyro optical module screening tests',
     specTable: {
       headers: ['项目', '技术指标'],
@@ -1435,7 +1435,7 @@ export const devices: Product[] = [
     nameZh: '陀螺光模块三轴测试系统',
     descEn: 'Unique Technology Parameter',
     seoTitle: 'LKF-OMTS1550C Inertial test equipment',
-    seoDesc: 'FOG Optical Module Test System, for gyro optical module screening tests',
+    seoDesc: 'FOG Optical Module Test System OMTS1550C, for gyro optical module screening tests',
     categoryLine: 'Fog optical module test system for gyro optical module screening tests',
     specTable: {
       headers: ['项目', '技术指标'],

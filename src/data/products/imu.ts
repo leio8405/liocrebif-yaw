@@ -666,7 +666,7 @@ export const imus: Product[] = [
     descEn: 'Unique Technology MEMS Inertial Measurement Unit Parameter Group Parameter Test Condition Typical',
     descZh: 'MEMS惯性测量模块仪 参数 测试条件 最小值 典型值 最大值 单位 陀螺仪 量程 全温零偏 零偏稳定性 10s平滑 零偏不稳定性 allan方差 零偏重复性 定温 角度随机游走 标度因数非线性 交叉耦合 带宽 加速度计 量程 全温零偏 零偏稳定性 10s平滑 零偏不稳定性 allan方差 零偏重复性 定温 速度随机游走 标度因数非线性 交叉耦合 带宽 磁力计 量程 分辨率 噪声密度 带宽 气压计 量程 总误差 绝对误差 非线性度 分辨率 工作环境 震动 10-2000Hz, 6.06g 冲击 30g, 11ms 过载 半正弦波 可靠性 平均无故障时间（MTBF） 连续工作时间 注：典型值代表多套产品测试指标的1σ统计值。',
     seoTitle: 'LKF-MSU204A MEMS inertial measurement unit',
-    seoDesc: 'MEMS Inertial Measurement Unit, for industrial, MEMS inertial measurement unit from a Chinese inertial sensor manufacturer',
+    seoDesc: 'MEMS Inertial Measurement Unit MSU204A, for industrial, MEMS inertial measurement unit from a Chinese inertial sensor manufacturer',
     categoryLine: 'MEMS inertial measurement unit for industrial',
     specTable: {
       headers: ['测试条件', '最小值', '典型值', '最大值', '单位', ''],
@@ -694,7 +694,7 @@ export const imus: Product[] = [
     descEn: 'Unique Technology',
     descZh: 'MEMS惯性测量模块 参数 测试条件 最小值 典型值 最大值 单位 陀螺仪 量程 全温零偏 零偏稳定性 10s平滑 零偏不稳定性 allan方差 零偏重复性 角度随机游走 标度因数非线性 交叉耦合 带宽 加速度计 量程 全温零偏 零偏稳定性 10s平滑 零偏不稳定性 allan方差 零偏重复性 速度随机游走 标度因数非线性 交叉耦合 带宽 磁力计 量程 分辨率 噪声密度 带宽 电气特性 工作电压 功耗 纹波 峰峰值 启动时间 结构特性 尺寸 47.0 × 44.0 ×14.0 重量 工作环境 震动 10-2000Hz, 6.06g 冲击 30g, 11ms 过载 半正弦波 可靠性 平均无故障时间（MTBF） 连续工作时间 注：典型值代表多套产品测试指标的1σ统计值。',
     seoTitle: 'LKF-MSU204B MEMS inertial measurement unit',
-    seoDesc: 'MEMS Inertial Measurement Unit, for industrial, MEMS inertial measurement unit from a Chinese inertial sensor manufacturer',
+    seoDesc: 'MEMS Inertial Measurement Unit MSU204B, for industrial, MEMS inertial measurement unit from a Chinese inertial sensor manufacturer',
     categoryLine: 'MEMS inertial measurement unit for industrial',
     specTable: {
       headers: ['测试条件', '最小值', '典型值', '最大值', '单位', ''],

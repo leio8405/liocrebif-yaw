@@ -24,6 +24,36 @@ function isActive(path: string) {
 
 const currentYear = new Date().getFullYear();
 
+// ── SEO title / description 长度收敛（Google SERP 约 60 字符 / 160 字符后截断）──
+// 三级降级：先砍品牌后缀（Technology → 无 → 不带后缀），仍超长才截标题本体。
+// 目的：让 SERP 展示完整，不出现 Google 自行截断的省略号。
+const TITLE_MAX = 60;
+const DESC_MAX = 160;
+const BRANDS = ['Liocrebif Technology', 'Liocrebif', null];
+
+function cutWords(s: string, limit: number): string {
+  if (s.length <= limit) return s;
+  const cut = s.slice(0, limit);
+  const sp = cut.lastIndexOf(' ');
+  return (sp > limit * 0.5 ? cut.slice(0, sp) : cut).replace(/[\s,;:·—–-]+$/, '');
+}
+function fitTitle(t: string): string {
+  const raw = t.replace(/\s*\|\s*Liocrebif( Technology)?\s*$/, '').trim();
+  for (const b of BRANDS) {
+    const c = b ? `${raw} | ${b}` : raw;
+    if (c.length <= TITLE_MAX) return c;
+  }
+  return cutWords(raw, TITLE_MAX - 1) + '…';
+}
+
+function fitDesc(d: string): string {
+  if (!d) return d;
+  return d.length <= DESC_MAX ? d : cutWords(d, DESC_MAX - 1) + '…';
+}
+
+const pageTitle = fitTitle(title);
+const pageDescription = fitDesc(description);
+
 // SEO: canonical 指向自身（去尾斜杠归一），OG 标签用于社交分享
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/images/products/LKF-FS60.png', Astro.site);
@@ -60,13 +90,13 @@ const orgSchema = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content={description} />
-  <title>{title} | Liocrebif Technology</title>
+  <meta name="description" content={pageDescription} />
+  <title>{pageTitle}</title>
   <link rel="canonical" href={canonicalURL.href} />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Liocrebif Technology" />
-  <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
   <meta property="og:url" content={canonicalURL.href} />
   <meta property="og:image" content={ogImage.href} />
   <meta name="twitter:card" content="summary_large_image" />

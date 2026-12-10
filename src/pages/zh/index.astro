@@ -2,10 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getLangFromUrl, useTranslations, translatePath } from '../../i18n/utils';
 import { fogGyros } from '../../data/products';
+import imageDims from '../../data/image-dims.json';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const fs60 = fogGyros.find((p) => p.model === 'LKF-FS60') ?? fogGyros[0];
+
+// 图片真实宽高（.extract/gen_image_dims.py 从 PNG/JPG 头读出）→ <img width/height> 消除布局偏移
+const dim = (src: string) => imageDims[src] ?? {};
 
 // Hero 轮播：三大技术平台各一款，参数取自目录 01/04/03 册真实值
 const heroProducts = [
@@ -135,7 +139,7 @@ const industries = [
                   class={`absolute inset-0 transition-opacity duration-500 ${i === 0 ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 >
                   <a href={p.href} class="block rounded-md bg-black flex items-center justify-center p-3 h-40">
-                    <img src={p.image} alt={`${p.model} 产品实物`} class="max-h-full object-contain" loading="lazy" />
+                    <img src={p.image} alt={`${p.model} 产品实物`} class="max-h-full object-contain" width={dim(p.image)?.w} height={dim(p.image)?.h} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} decoding="async" />
                   </a>
                   <a href={p.href} class="block pt-4 space-y-2.5 text-[13px]">
                     {p.specs.map(([k, v, accent]) => (
@@ -314,7 +318,7 @@ const industries = [
       {featured.map((p) => (
         <a href={translatePath(p.href, lang)} class="hairline-card overflow-hidden reveal group">
           <div class="h-44 bg-paper-2 border-b border-rule flex items-center justify-center p-5">
-            <img src={p.img} alt={p.model} class="max-h-full object-contain" loading="lazy" />
+            <img src={p.img} alt={p.model} class="max-h-full object-contain" width={dim(p.img)?.w} height={dim(p.img)?.h} loading="lazy" decoding="async" />
           </div>
           <div class="p-6">
             <div class="flex items-center justify-between mb-3">

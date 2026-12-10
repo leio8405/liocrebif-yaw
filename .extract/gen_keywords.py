@@ -245,11 +245,26 @@ for tag, items in by_tag.items():
                          primary=primary, words=words, categoryLine=cat_line,
                          seoTitle=seo_title, seoDesc=seo_desc))
 
+# ---------- seoDesc 去重（同一型号族不同规格共用同一句描述 → Google 视为重复内容）----------
+# 撞车的都是「姊妹型号」：名称、精度、应用全同，只有型号/波长/规格不同。
+# 修法：把区分信息（型号里的规格码或波长）插进首段，来源仍是真实字段，不编词。
+_desc_seen = Counter(r["seoDesc"] for r in rows)
+for r in rows:
+    if _desc_seen[r["seoDesc"]] <= 1:
+        continue
+    # 区分 token：型号中去掉公共前缀后的后缀（LKF-FCTS1310C → 1310C；LKF-RH04 → 04）
+    model = r["model"]
+    token = model.split("-", 1)[-1] if "-" in model else model
+    head, sep, tail = r["seoDesc"].partition(", ")
+    if token and token.lower() not in head.lower():
+        r["seoDesc"] = f"{head} {token}{sep}{tail}"[:152]
+
 # ---------- 校验 ----------
 pc = Counter(r["primary"] for r in rows)
 tc = Counter(r["seoTitle"] for r in rows)
 primary_dup = {k: v for k, v in pc.items() if v > 1}
 title_dup = {k: v for k, v in tc.items() if v > 1}
+desc_dup = {k: v for k, v in Counter(r["seoDesc"] for r in rows).items() if v > 1}
 
 json.dump({"products": rows, "headTerms": HEAD_TERMS},
           open(os.path.join(ROOT, ".qa", "keyword-plan.json"), "w", encoding="utf-8"),
@@ -258,6 +273,7 @@ json.dump({"products": rows, "headTerms": HEAD_TERMS},
 print(f"生成 {len(rows)} 款")
 print(f"主打词重复: {len(primary_dup)} 处  {list(primary_dup.items())[:3]}")
 print(f"seoTitle 重复: {len(title_dup)} 处  {list(title_dup.items())[:3]}")
+print(f"seoDesc 重复: {len(desc_dup)} 处  {list(desc_dup.items())[:3]}")
 print(f"每款词数分布: {dict(Counter(len(r['words']) for r in rows))}")
 
 # ---------- 输出：seo 覆盖文件（供 gen_ts 注入）----------
