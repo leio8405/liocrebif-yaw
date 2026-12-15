@@ -38,6 +38,69 @@ export interface ResourceArticle {
 export const resources: ResourceArticle[] = [
 
   {
+    slug: 'sld-vs-ase-light-source',
+    title: 'SLD vs ASE Light Source for FOG: Coherence and Scale Factor Error',
+    description:
+      'An SLD at 1310 nm prints 35 nm of spectrum and no wavelength stability row. An ASE at 1530 or 1560 nm prints 6 or 10 nm, 50 or 200 ppm over temperature, and 10 mW. How coherence length, scale factor error and the power budget separate the two.',
+    date: '2026-12-15',
+    readingTime: 7,
+    tag: 'Technology',
+    sections: [
+      {
+        h2: 'Where the source enters the scale factor',
+        html: `<p>SLD vs ASE, a superluminescent diode against an amplified spontaneous emission source, is the first fork in choosing a light source for a FOG, and one equation explains why. The Sagnac phase produced by a rate &Omega; is 2&pi;DL&Omega; divided by &lambda;c, with D the coil diameter, L the fiber length and &lambda; the source wavelength. Read &lambda; as the power-weighted centre of the spectrum, and a fractional shift of that centre is the same fractional shift in scale factor, with the opposite sign. One nanometre is 763 ppm at 1310 nm, 654 ppm at 1530 nm and 641 ppm at 1560 nm.</p>
+<p>Against that, the <a href="/products/lkf-ase/" class="text-blue-700 underline">LKF-ASE</a> sheet prints wavelength stability of 5 ppm at 25 &deg;C over 30 minutes, and over &minus;40 to +70 &deg;C either 50 ppm on the 1530 nm column or 200 ppm on the 1560 nm column. The <a href="/products/lkf-sld/" class="text-blue-700 underline">LKF-SLD</a> sheet prints no wavelength stability row at all. It gives a spectral width of &ge;35 nm, a ripple of &le;0.2 dB and three output power bins. A width and a ripple do not place a centre, so nothing on that sheet says how far the centre drifts. For scale factor work, that is the first question to the supplier, not the last.</p>`,
+      },
+      {
+        h2: 'Source coherence is the width read backwards',
+        html: `<p>Source coherence length uses the same line of the sheet. Take the usual form, wavelength squared over spectral width: 1310 nm with &ge;35 nm gives 49 &micro;m for the SLD, 1530 nm with 6 nm gives 390 &micro;m and 1560 nm with 10 nm gives 243 &micro;m for the ASE. In glass at a group index of 1.47 those are 33, 265 and 166 &micro;m of fiber path. The ASE sheet states a Gaussian shape, which puts a factor of 0.44 in front of its two figures; the SLD sheet states no shape. Either way the ratios do not move, and the 1530 nm column stays eight times the SLD while the 1560 nm column stays five times.</p>
+<table><thead><tr><th>Row</th><th>LKF-SLD</th><th>LKF-ASE 1530</th><th>LKF-ASE 1560</th></tr></thead><tbody><tr><td>Wavelength</td><td>1310 nm</td><td>1530 nm</td><td>1560 nm</td></tr><tr><td>Spectral width</td><td>&ge;35 nm</td><td>6 nm</td><td>10 nm</td></tr><tr><td>Coherence length</td><td>49 &micro;m</td><td>390 &micro;m</td><td>243 &micro;m</td></tr><tr><td>Coherent slice, Lc/(2n)</td><td>16.7 &micro;m</td><td>133 &micro;m</td><td>83 &micro;m</td></tr><tr><td>Ripple or modulation</td><td>&le;0.2 dB</td><td>0.1 dB</td><td>0.1 dB</td></tr><tr><td>Output power</td><td>200 to &ge;800 &micro;W</td><td>&ge;10 mW</td><td>&ge;10 mW</td></tr><tr><td>Power stability, full temp</td><td>&le;3%</td><td>5%</td><td>10%</td></tr><tr><td>Wavelength stability, full temp</td><td>not printed</td><td>50 ppm</td><td>200 ppm</td></tr><tr><td>Polarization extinction ratio</td><td>&le;1.2 or &ge;12 dB</td><td>not printed</td><td>not printed</td></tr></tbody></table>
+<p>What the length decides is which returned waves can interfere with the forward one. A wave scattered or reflected at distance z adds 2nz of path, so it stays coherent only while 2nz is inside the coherence length: z up to 16.7 &micro;m for the SLD, 133 &micro;m for the ASE at 1530 nm and 83 &micro;m at 1560 nm. Connector end faces, splices and chip facets sit millimetres or centimetres apart, orders beyond all three, so coherence is not a switch that rules either source out. It sets the thickness of the near-end slice of coil whose Rayleigh backscatter can interfere coherently, and there the ASE slice is five to eight times longer. Neither sheet prints a backscatter figure, so treat that ratio as the size of the thing to test on your own coil.</p>`,
+      },
+      {
+        h2: 'A 1,460 m coil in the thermal chamber',
+        html: `<p>Picture the run that turns the wavelength row into a number. A 1550 nm development gyro built on a 1,460 m LKF-FC98 coil goes into a chamber stepped from &minus;40 to +65 &deg;C, the operating range the <a href="/products/lkf-fs98h/" class="text-blue-700 underline">LKF-FS98H</a> sheet prints. Scale factor is logged at both ends. The gyro's three 1550 nm columns promise full-temp scale factor repeatability of &le;50 ppm for the complete unit.</p>
+<p>If the build carries the 1560 nm ASE, its wavelength stability row allows 200 ppm across a slightly wider &minus;40 to +70 &deg;C span. Called across the chamber's 105 K in proportion (the sheet gives only the endpoints), that is about 190 ppm from the source alone, nearly four times the complete gyro row. The 1530 nm column allows 50 ppm, about 48 ppm over 105 K, level with the whole row. Neither figure says the gyro will miss its spec, because the source term adds to coil and electronics terms rather than replacing them. It says the source is a first-order term in a 50 ppm budget, where a 10 ppm term would not be.</p>`,
+      },
+      {
+        h2: 'Twelve times the power, and where it goes',
+        html: `<p>Output power is where the ASE is in a different class. Its sheet prints &ge;10 mW, adjustable, on both wavelength columns. The SLD's three bins stop at &ge;800 &micro;W, so the ASE is 12.5 times the top SLD bin (11 dB) and 50 times the 200 &micro;W entry bin (17 dB).</p>
+<p>At the detector none of that arrives raw. A PIN-FET in its high-gain setting saturates at 4 &micro;W, so 10 mW needs 34 dB of padding to land at that rail, against 23 dB for 800 &micro;W. What the extra power buys, once padded, is signal to noise. In a shot-noise-limited receiver the phase noise per root hertz falls as one over the square root of photocurrent, which is one over the square root of power: 12.5 times the power is 3.5 times lower angle random walk. That gain arrives only if nothing else is already louder than shot noise, since relative intensity noise and backscatter both grow with power as well.</p>
+<p>Power stability points the same way as wavelength once the loop is open. Over &minus;40 to +70 &deg;C the SLD holds &le;3%, while the ASE allows 5% at 1530 nm and 10% at 1560 nm, with 1% for both over 30 minutes at 25 &deg;C. In a closed-loop gyro these are signal levels. In an open-loop design, where the demodulated photocurrent is the rate output, intensity is scale factor one to one: 3% is 30,000 ppm, 5% is 50,000 ppm and 10% is 100,000 ppm, against 50 to 200 ppm of wavelength. That ratio, not the spectrum, decides whether a given source can sit in an open loop.</p>`,
+      },
+      {
+        h2: '1530 or 1560 nm, and where the SLD still fits',
+        html: `<p>The two ASE columns are not a bigger and a smaller version of one part. Going from 1530 to 1560 nm widens the spectrum from 6 to 10 nm and shortens coherence from 390 to 243 &micro;m, which is the reason to choose it if backscatter is the worry. The same step loosens wavelength stability over temperature from 50 to 200 ppm and doubles the full-temp power window from 5% to 10%, while the 5 ppm short-term row stays the same on both. Across the quoted 110 K span, the 1530 nm column moves at 0.45 ppm per K and the 1560 nm column at 1.8 ppm per K.</p>
+<p>The coil table settles the first cut. The FC98 and FC120 coils are wound for 1550 nm, and both ASE columns sit off that number, 20 nm low and 10 nm high. A fixed offset is absorbed at calibration, 1.3% and 0.6% of scale factor; only the drift after calibration costs you. For a 1310 nm coil such as the FC60, the SLD is the source on the shelf, and the FS98H sheet itself prints 200 ppm full-temp scale factor repeatability on its 1310 nm column against 50 ppm on its 1550 nm columns. The SLD sheet prints no wavelength row to compare against it, so ask for the drift figure before the design leans on it. The rest of the <a href="/products/fiber-optic/" class="text-blue-700 underline">fiber-optic parts</a> in the front end are picked the same way, from the coil outward.</p>`,
+      },
+      {
+        h2: 'What to ask before picking a column',
+        html: `<ul><li>The definition behind the wavelength row, peak or power-weighted centre, and the tolerance around it, because the scale factor takes the centre</li><li>Whether the SLD ripple row and the ASE spectral modulation row are measured the same way</li><li>Wavelength drift over temperature for the SLD, a row its sheet does not print</li><li>Polarization extinction ratio for the ASE, plus package dimensions, pigtail type and TEC current, none of which its sheet prints</li><li>Backscatter or relative intensity noise data if coherence noise is the reason you are comparing widths</li><li>Receiver saturation power, since 10 mW needs 34 dB of pad to meet a 4 &micro;W rail</li></ul>
+<p>Send the coil wavelength and the full-temperature scale factor error budget, and the source column can be picked from the rows above rather than from a prototype.</p>`,
+      },
+    ],
+    faq: [
+      {
+        q: 'Can the 1310 nm SLD drive a 1550 nm coil?',
+        a: 'No. The FC98 and FC120 coils are wound for 1550 nm and the SLD sheet covers 1310 nm only, so the window does not match. For 1550 nm work the choice is the ASE at 1530 or 1560 nm. A fixed offset of 10 or 20 nm from 1550 nm is calibrated out; only the drift after calibration costs scale factor.',
+      },
+      {
+        q: 'The ASE gives 10 mW and my receiver saturates at 4 µW. Is 34 dB of loss really needed?',
+        a: 'Yes, for that receiver and gain setting. 10 mW over 4 µW is 2,500, which is 34 dB. Padding the light down does not steady the source: the 5% or 10% full-temperature power stability still applies at the lower level. For an 800 µW SLD bin the pad is 23 dB.',
+      },
+      {
+        q: 'Does a wider spectrum always mean a safer gyro?',
+        a: 'Only where backscatter coherence is the limiting noise. On these sheets the wider spectrum belongs to the 1560 nm ASE at 10 nm, which also carries 200 ppm wavelength stability over temperature against 50 ppm for the 6 nm column at 1530 nm. Coherence falls as width rises, while scale factor error follows the centre wavelength. Between the two ASE columns those two numbers move in opposite directions.',
+      },
+    ],
+    relatedProducts: [
+      { model: 'LKF-SLD', href: '/products/lkf-sld/', caption: '1310 nm superluminescent diode, ≥35 nm spectrum, 200 to ≥800 µW' },
+      { model: 'LKF-ASE', href: '/products/lkf-ase/', caption: '1530 or 1560 nm ASE light source, 6 or 10 nm spectrum, ≥10 mW' },
+    ],
+    relatedCategory: { name: 'Fiber Devices & Equipment', href: '/products/fiber-optic/' },
+  },
+
+  {
     slug: 'pin-fet-responsivity-selection',
     title: 'PIN-FET Selection: Responsivity, Bandwidth and Noise Floor',
     description:

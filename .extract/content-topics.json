@@ -526,7 +526,8 @@
     {
       "id": 46,
       "slug": "sld-vs-ase-light-source",
-      "used": false,
+      "used": true,
+      "published": "2026-12-15",
       "title": "SLD vs ASE Source for FOG: Coherence and Scale Factor Error",
       "targetKeywords": "sld vs ase, light source fog, source coherence, scale factor error",
       "outline": "SLD 与 ASE 光源在相干性、光谱宽度、标度因数误差上的差异与选型。内链：SLD、ASE。",
